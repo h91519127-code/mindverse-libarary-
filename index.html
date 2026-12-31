@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINDVERSE LIBRARY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1b;color:#f5f3ec;font-family:Arial,sans-serif}
+header{text-align:center;padding:30px 15px;background:#101a30;border-bottom:1px solid #c9a64b}
+.logo{font-size:30px;font-weight:bold;color:#e8c66a;letter-spacing:3px}
+header p{color:#b8c1d1}
+main{max-width:950px;margin:auto;padding:20px}
+.search{width:100%;padding:14px;border-radius:10px;border:1px solid #c9a64b;background:#111b2e;color:white;font-size:16px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.filters button{padding:10px 14px;border:1px solid #c9a64b;border-radius:20px;background:#111b2e;color:#e8c66a}
+h2{color:#e8c66a}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#111b2e;border:1px solid #293650;padding:18px;border-radius:14px}
+.card h3{color:#e8c66a}
+.card p{color:#bdc7d8;line-height:1.5}
+.card button{background:#c9a64b;color:#101522;border:0;padding:11px 15px;border-radius:8px;font-weight:bold}
+#details{display:none;background:#17243b;padding:20px;margin-top:20px;border-radius:12px}
+#details a{color:#e8c66a}
+footer{text-align:center;color:#9da9bb;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MINDVERSE</div>
+<p>LIBRARY • Read • Learn • Grow</p>
+</header>
+<main>
+<h2>Explore Your Knowledge</h2>
+<input class="search" id="search" placeholder="Search books..." oninput="render()">
+<div class="filters">
+<button onclick="filter('All')">All</button>
+<button onclick="filter('Psychology')">Psychology</button>
+<button onclick="filter('Business')">Business</button>
+<button onclick="filter('Money')">Money</button>
+<button onclick="filter('Self Development')">Self Development</button>
+</div>
+<h2>Our Books</h2>
+<div class="books" id="books"></div>
+<section id="details"></section>
+</main>
+<footer>MINDVERSE LIBRARY © 2026<br>Knowledge opens new doors.</footer>
+<script>
+const data=[
+{title:"Think and Grow Rich",author:"Napoleon Hill",cat:"Business",desc:"Explore goal setting, persistence and success principles."},
+{title:"The Psychology of Money",author:"Morgan Housel",cat:"Money",desc:"Learn how behaviour and decisions influence money."},
+{title:"Atomic Habits",author:"James Clear",cat:"Self Development",desc:"Understand habits and small improvements."},
+{title:"How to Win Friends and Influence People",author:"Dale Carnegie",cat:"Psychology",desc:"Learn communication and people skills."},
+{title:"The Lean Startup",author:"Eric Ries",cat:"Business",desc:"Explore ideas, experiments and entrepreneurship."},
+{title:"Psychology 2e",author:"OpenStax",cat:"Psychology",desc:"A free textbook introducing psychology and human behaviour.",url:"https://openstax.org/books/psychology-2e/pages/1-introduction"}
+];
+let current="All";
+function filter(c){current=c;render()}
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=data.filter(b=>(current==="All"||b.cat===current)&&b.title.toLowerCase().includes(q));
+document.getElementById("books").innerHTML=list.map(b=>`
+<div class="card">
+<h3>${b.title}</h3>
+<p>By ${b.author}</p>
+<p>${b.cat}</p>
+<button onclick="openBook('${b.title}')">Explore Book</button>
+</div>`).join("")||"<p>No books found.</p>";
+}
+function openBook(title){
+let b=data.find(x=>x.title===title);
+document.getElementById("details").style.display="block";
+document.getElementById("details").innerHTML=`
+<h2>${b.title}</h2><p><b>Author:</b> ${b.author}</p>
+<p>${b.desc}</p>
+${b.url?`<a href="${b.url}" target="_blank" rel="noopener">Read Free Book ↗</a>`:"<p>Full book access is not included. This library provides original learning notes and legal reading information.</p>"}
+<br><br><button onclick="document.getElementById('details').style.display='none'">Close</button>`;
+document.getElementById("details").scrollIntoView({behavior:"smooth"});
+}
+render();
+</script>
+</body>
+</html>
